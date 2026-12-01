@@ -6,7 +6,6 @@ namespace App\Models;
 
 use App\Enums\ScheduleFrequency;
 use Database\Factories\FixedScheduleFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -14,25 +13,27 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable([
-    'manpower_id',
-    'location_id',
-    'asset_id',
-    'title',
-    'description',
-    'frequency',
-    'day_of_week',
-    'day_of_month',
-    'week_of_month',
-    'month_of_year',
-    'start_time',
-    'estimated_minutes',
-    'is_active',
-])]
 class FixedSchedule extends Model
 {
     /** @use HasFactory<FixedScheduleFactory> */
     use HasFactory, SoftDeletes;
+
+    /** @var list<string> */
+    protected $fillable = [
+        'manpower_id',
+        'location_id',
+        'asset_id',
+        'title',
+        'description',
+        'frequency',
+        'day_of_week',
+        'day_of_month',
+        'week_of_month',
+        'month_of_year',
+        'start_time',
+        'estimated_minutes',
+        'is_active',
+    ];
 
     /**
      * @return array<string, string>

@@ -4,24 +4,25 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable([
-    'telegram_enabled',
-    'telegram_bot_token',
-    'telegram_chat_id',
-    'whatsapp_enabled',
-    'whatsapp_webhook_url',
-    'whatsapp_api_token',
-    'whatsapp_default_target',
-    'notify_on_task_assigned',
-    'notify_on_waiting_approval',
-    'notify_on_approval_decision',
-    'notify_on_task_overdue',
-])]
 class NotificationSetting extends Model
 {
+    /** @var list<string> */
+    protected $fillable = [
+        'telegram_enabled',
+        'telegram_bot_token',
+        'telegram_chat_id',
+        'whatsapp_enabled',
+        'whatsapp_webhook_url',
+        'whatsapp_api_token',
+        'whatsapp_default_target',
+        'notify_on_task_assigned',
+        'notify_on_waiting_approval',
+        'notify_on_approval_decision',
+        'notify_on_task_overdue',
+    ];
+
     /**
      * @return array<string, string>
      */

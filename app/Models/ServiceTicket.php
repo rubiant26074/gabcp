@@ -6,28 +6,29 @@ namespace App\Models;
 
 use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable([
-    'ticket_code',
-    'requester_id',
-    'requester_name',
-    'requester_department',
-    'location_id',
-    'asset_id',
-    'title',
-    'description',
-    'priority',
-    'status',
-    'task_id',
-    'handled_by',
-    'resolution_notes',
-    'resolved_at',
-])]
 class ServiceTicket extends Model
 {
+    /** @var list<string> */
+    protected $fillable = [
+        'ticket_code',
+        'requester_id',
+        'requester_name',
+        'requester_department',
+        'location_id',
+        'asset_id',
+        'title',
+        'description',
+        'priority',
+        'status',
+        'task_id',
+        'handled_by',
+        'resolution_notes',
+        'resolved_at',
+    ];
+
     /**
      * @return array<string, string>
      */

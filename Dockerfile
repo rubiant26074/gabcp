@@ -19,8 +19,8 @@ COPY public /var/www/html/public
 COPY --from=frontend /app/public/build /var/www/html/public/build
 
 
-# Stage 3: PHP 8.4-FPM application runtime
-FROM php:8.4-fpm-alpine AS app
+# Stage 3: PHP 8.3-FPM application runtime
+FROM php:8.3-fpm-alpine AS app
 
 ENV TZ=Asia/Jakarta
 

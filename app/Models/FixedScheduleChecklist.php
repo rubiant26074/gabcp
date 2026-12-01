@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable([
-    'fixed_schedule_id',
-    'label',
-    'sort_order',
-])]
 class FixedScheduleChecklist extends Model
 {
+    /** @var list<string> */
+    protected $fillable = [
+        'fixed_schedule_id',
+        'label',
+        'sort_order',
+    ];
+
     /**
      * @return array<string, string>
      */

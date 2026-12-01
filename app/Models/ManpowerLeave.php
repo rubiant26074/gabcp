@@ -5,19 +5,20 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\ManpowerLeaveType;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable([
-    'manpower_id',
-    'leave_date',
-    'type',
-    'notes',
-    'created_by',
-])]
 class ManpowerLeave extends Model
 {
+    /** @var list<string> */
+    protected $fillable = [
+        'manpower_id',
+        'leave_date',
+        'type',
+        'notes',
+        'created_by',
+    ];
+
     /**
      * @return array<string, string>
      */

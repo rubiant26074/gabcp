@@ -4,19 +4,20 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
-#[Fillable([
-    'name',
-    'qr_token',
-    'is_active',
-])]
 class Location extends Model
 {
+    /** @var list<string> */
+    protected $fillable = [
+        'name',
+        'qr_token',
+        'is_active',
+    ];
+
     protected static function booted(): void
     {
         static::creating(function (Location $location): void {

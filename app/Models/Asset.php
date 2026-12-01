@@ -5,27 +5,28 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\AssetStatus;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable([
-    'location_id',
-    'code',
-    'name',
-    'category',
-    'brand_model',
-    'serial_number',
-    'status',
-    'notes',
-    'is_active',
-])]
 class Asset extends Model
 {
     use SoftDeletes;
+
+    /** @var list<string> */
+    protected $fillable = [
+        'location_id',
+        'code',
+        'name',
+        'category',
+        'brand_model',
+        'serial_number',
+        'status',
+        'notes',
+        'is_active',
+    ];
 
     /**
      * @return array<string, string>

@@ -4,22 +4,23 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable([
-    'task_id',
-    'name',
-    'quantity',
-    'unit',
-    'unit_cost',
-    'total_cost',
-    'notes',
-    'added_by',
-])]
 class TaskMaterial extends Model
 {
+    /** @var list<string> */
+    protected $fillable = [
+        'task_id',
+        'name',
+        'quantity',
+        'unit',
+        'unit_cost',
+        'total_cost',
+        'notes',
+        'added_by',
+    ];
+
     /**
      * @return array<string, string>
      */

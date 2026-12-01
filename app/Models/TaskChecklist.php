@@ -4,21 +4,22 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable([
-    'task_id',
-    'label',
-    'is_checked',
-    'checked_at',
-    'checked_by',
-    'sort_order',
-])]
 class TaskChecklist extends Model
 {
+    /** @var list<string> */
+    protected $fillable = [
+        'task_id',
+        'label',
+        'is_checked',
+        'checked_at',
+        'checked_by',
+        'sort_order',
+    ];
+
     /**
      * @return array<string, string>
      */

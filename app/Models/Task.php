@@ -9,49 +9,50 @@ use App\Enums\TaskScheduleType;
 use App\Enums\TaskStatus;
 use Carbon\CarbonInterface;
 use Database\Factories\TaskFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable([
-    'manpower_id',
-    'location_id',
-    'asset_id',
-    'fixed_schedule_id',
-    'created_by',
-    'title',
-    'description',
-    'schedule_type',
-    'status',
-    'scheduled_date',
-    'scheduled_start_time',
-    'estimated_minutes',
-    'started_at',
-    'start_latitude',
-    'start_longitude',
-    'start_qr_verified',
-    'start_qr_scanned_at',
-    'target_finish_at',
-    'warning_notified_at',
-    'overdue_notified_at',
-    'completed_at',
-    'submitted_at',
-    'submit_latitude',
-    'submit_longitude',
-    'qr_verified_at',
-    'qr_verified_payload',
-    'approved_by',
-    'approved_at',
-    'rejection_reason',
-    'notes',
-])]
 class Task extends Model
 {
     /** @use HasFactory<TaskFactory> */
     use HasFactory;
+
+    /** @var list<string> */
+    protected $fillable = [
+        'manpower_id',
+        'location_id',
+        'asset_id',
+        'fixed_schedule_id',
+        'created_by',
+        'title',
+        'description',
+        'schedule_type',
+        'status',
+        'scheduled_date',
+        'scheduled_start_time',
+        'estimated_minutes',
+        'started_at',
+        'start_latitude',
+        'start_longitude',
+        'start_qr_verified',
+        'start_qr_scanned_at',
+        'target_finish_at',
+        'warning_notified_at',
+        'overdue_notified_at',
+        'completed_at',
+        'submitted_at',
+        'submit_latitude',
+        'submit_longitude',
+        'qr_verified_at',
+        'qr_verified_payload',
+        'approved_by',
+        'approved_at',
+        'rejection_reason',
+        'notes',
+    ];
 
     /**
      * @return array<string, string>

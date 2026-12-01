@@ -6,7 +6,6 @@ namespace App\Models;
 
 use App\Enums\TaskStatus;
 use Database\Factories\ManpowerFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -15,21 +14,23 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable([
-    'user_id',
-    'name',
-    'code',
-    'division',
-    'phone',
-    'telegram_chat_id',
-    'avatar_color',
-    'is_active',
-    'notes',
-])]
 class Manpower extends Model
 {
     /** @use HasFactory<ManpowerFactory> */
     use HasFactory, SoftDeletes;
+
+    /** @var list<string> */
+    protected $fillable = [
+        'user_id',
+        'name',
+        'code',
+        'division',
+        'phone',
+        'telegram_chat_id',
+        'avatar_color',
+        'is_active',
+        'notes',
+    ];
 
     /**
      * @return array<string, string>

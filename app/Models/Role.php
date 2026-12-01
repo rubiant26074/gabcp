@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['name', 'slug', 'badge_color', 'description', 'is_system'])]
 class Role extends Model
 {
+    /** @var list<string> */
+    protected $fillable = ['name', 'slug', 'badge_color', 'description', 'is_system'];
+
     /**
      * @return array<string, string>
      */

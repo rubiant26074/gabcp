@@ -5,24 +5,25 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\EvidenceType;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable([
-    'task_id',
-    'task_checklist_id',
-    'uploaded_by',
-    'type',
-    'file_path',
-    'description',
-    'latitude',
-    'longitude',
-    'captured_at',
-])]
 class TaskEvidence extends Model
 {
     protected $table = 'task_evidences';
+
+    /** @var list<string> */
+    protected $fillable = [
+        'task_id',
+        'task_checklist_id',
+        'uploaded_by',
+        'type',
+        'file_path',
+        'description',
+        'latitude',
+        'longitude',
+        'captured_at',
+    ];
 
     /**
      * @return array<string, string>

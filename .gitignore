@@ -1,7 +1,9 @@
 *.log
+*.zip
 .DS_Store
 .env
 .env.backup
+.env.cpanel
 .env.production
 .phpactor.json
 .phpunit.result.cache

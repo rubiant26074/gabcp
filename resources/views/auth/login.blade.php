@@ -80,9 +80,10 @@
                         type="checkbox"
                         name="remember"
                         value="1"
+                        checked
                         class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                     >
-                    <span class="text-xs text-slate-600">Ingat saya</span>
+                    <span class="text-xs text-slate-600">Tetap masuk (kecuali keluar)</span>
                 </label>
             </div>
 
